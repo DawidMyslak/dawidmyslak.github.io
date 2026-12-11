@@ -468,6 +468,11 @@ body {
 }
 
 @media (max-width: 480px) {
+  /* visibility, not display: the top wave copies its frames from this canvas */
+  .thinking:not(.thinking-top) {
+    visibility: hidden;
+  }
+
   .page {
     padding-top: max(36px, env(safe-area-inset-top));
     padding-bottom: max(40px, env(safe-area-inset-bottom));
