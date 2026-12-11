@@ -27,6 +27,7 @@
   --shadow-btn-hover:
     0 12px 24px -10px rgba(24, 28, 36, 0.26),
     0 3px 8px -3px rgba(24, 28, 36, 0.12);
+  --thinking-opacity: 0.7;
   --mx: 50%;
   --my: 24%;
 }
@@ -50,6 +51,7 @@
     --dot: rgba(255, 255, 255, 0.06);
     --glow-warm: rgba(196, 134, 86, 0.11);
     --glow-cool: rgba(65, 136, 196, 0.16);
+    --thinking-opacity: 1;
     --shadow-avatar:
       0 0 0 1px rgba(255, 255, 255, 0.12),
       0 20px 42px -14px rgba(0, 0, 0, 0.65),
@@ -108,6 +110,26 @@ body {
   background-size: 24px 24px;
   -webkit-mask-image: radial-gradient(ellipse 74% 68% at 50% 42%, #000 18%, transparent 82%);
   mask-image: radial-gradient(ellipse 74% 68% at 50% 42%, #000 18%, transparent 82%);
+}
+
+/* "Thinking" wave, drawn in index.html; the top copy is the bottom one rotated */
+.thinking {
+  position: fixed;
+  /* Overhang so the blur doesn't fade out at the viewport edges */
+  left: -24px;
+  bottom: 0;
+  width: calc(100% + 48px);
+  height: 110px;
+  z-index: 0;
+  pointer-events: none;
+  opacity: var(--thinking-opacity);
+  filter: blur(8px);
+}
+
+.thinking-top {
+  top: 0;
+  bottom: auto;
+  transform: rotate(180deg);
 }
 
 .page {
